@@ -1,3 +1,23 @@
 [2026-12-25] Courses/ — Course planning phase completed
   Done: Researched official .NET training from Microsoft Learn, designed 4-chapter course structure (16 courses total + 4 final projects), created complete folder hierarchy, wrote all Readme.md files (chapter overviews, course descriptions, example/quiz guides, final project specs)
   Next: Begin Course 1 implementation (create Example and Quiz projects with actual code), then proceed sequentially through all courses
+
+[2026-12-25] Courses/Chapter 1/Course 1 - Hello C# World — implemented (branch course/chapter1-course1-hello-world, PR #1)
+  Done: Example console project with fully commented Program.cs (Console.WriteLine, var, string interpolation, dotnet CLI workflow, JS comparisons); Quiz xunit project with 4 tests and stubbed HelloWorld.cs; verified build/run/tests
+  Next: n/a — complete
+
+[2026-12-25] Courses/Chapter 1/Courses 2-4 + Final Project — Chapter 1 complete
+  Done: Course 2 (Variables): Example on static typing/var/int-vs-double division/value-vs-reference/null + 6-test Quiz (TypeBasics), PR #2. Course 3 (Control Flow): Example on if/switch expressions/loops/pattern matching + 6-test Quiz (ControlFlow), PR #3. Course 4 (Collections): Example on arrays/List<T>/Dictionary + 6-test Quiz (Collections), PR #4. Final Project: TaskTracker reference solution (Task.cs + Program.cs) with Priority enum, List<Task>, switch menu loop, TryParse/TryGetValue — verified end-to-end with scripted input, PR #5. All examples build with 0 warnings and run; all quizzes pass against reference implementations (stubs restored before commit).
+  Next: Chapter 2 - Object-Oriented Programming
+
+[2026-12-25] Courses/Chapter 2 — Chapter 2 complete
+  Done: Course 1 (Classes): Person class Example + BankAccount Quiz (6 tests), PR #6. Course 2 (Inheritance): Animal/Dog/Cat/Bird Example + Shape hierarchy Quiz (6 tests), PR #7. Course 3 (Interfaces): IDrawable/IChargeable + abstract Animal Example + notification-system Quiz (6 tests), PR #8. Course 4 (Records): record-vs-class-vs-struct Example + Geometry Quiz (6 tests, intentional compile-error hint), PR #9. Final Project: InventorySystem reference solution (abstract base, derived classes, ICalculable, InventorySummary record, LINQ preview) — verified end-to-end, PR #10.
+  Next: Chapter 3 - Advanced C# Concepts
+
+[2026-12-25] Courses/Chapter 3 — Chapter 3 complete
+  Done: Course 1 (Generics): Swap/Max/Stack<T>/constraints Example + generics Quiz (6 tests incl. INumber<T>), PR #11. Course 2 (LINQ): book-library LINQ Example + LINQ queries Quiz (6 tests), PR #12. Course 3 (Async): Task/WhenAll/WhenAny/cancellation Example + async Quiz (6 tests with timing assertion), PR #13. Course 4 (Exceptions): try/catch/finally/filters/custom exceptions Example + errors Quiz (6 tests), PR #14. Final Project: DataProcessor reference solution (generic DataRecord<T>, parallel async loading, per-record exception handling, LINQ pipelines) — verified end-to-end, PR #15.
+  Next: Chapter 4 - Building Web APIs with ASP.NET Core
+
+[2026-12-25] Courses/Chapter 4 — Chapter 4 complete; ALL COURSES DONE
+  Done: Course 1 (Minimal API): books API Example (all endpoints curl-verified) + IResult handler Quiz (6 tests), PR #16. Course 2 (Controllers): TodosController Example (curl-verified) + ProductsController Quiz (6 tests), PR #17. Course 3 (EF Core): Blog/Post SQLite Example + in-memory SQLite ShopContext Quiz (6 tests). Course 4 (Middleware/DI): logging middleware + DI Example (curl-verified) + middleware-chain Quiz (6 tests). Final Project: LibraryApi reference solution (EF Core + SQLite, full CRUD controller, seeded data, logging middleware) — every endpoint curl-verified, PR #18. SQLitePCLRaw 2.1.14 pinned to avoid NU1903.
+  Next: None — all 4 chapters (16 courses + 4 final projects) implemented and verified. Remaining: repo owner to review/merge PRs #1-#18.
