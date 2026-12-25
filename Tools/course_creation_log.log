@@ -1,0 +1,3 @@
+[2026-12-25] Courses/ — Course planning phase completed
+  Done: Researched official .NET training from Microsoft Learn, designed 4-chapter course structure (16 courses total + 4 final projects), created complete folder hierarchy, wrote all Readme.md files (chapter overviews, course descriptions, example/quiz guides, final project specs)
+  Next: Begin Course 1 implementation (create Example and Quiz projects with actual code), then proceed sequentially through all courses
