@@ -6,9 +6,21 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open the test project and find `// TODO` comments
-2. Fill in the code to work with arrays, lists, and dictionaries
-3. Run `dotnet test` to verify
+1. Open `Collections.cs` — you will find six stubbed methods marked with `TODO` comments
+2. Read `CollectionsTests.cs` to understand exactly what each method must do
+3. Replace each `throw new NotImplementedException();` with working code
+4. Run `dotnet test` from this directory to verify your answers
+
+## What the tests check
+
+| Test | What you must implement |
+| --- | --- |
+| `BuildFruitList_ReturnsExpectedList` | Creating a `List<T>` with initial values |
+| `AddEvenNumbers_ReturnsEvensUpToMax` | Loop + `Add()` |
+| `RemoveItem_RemovesFirstOccurrence` | `List.Remove` |
+| `BuildAges_ReturnsExpectedDictionary` | Creating a `Dictionary<K,V>` |
+| `GetAgeOrZero_ReturnsZeroForMissingKey` | Safe lookup with `TryGetValue` |
+| `CountGreaterThan_CountsMatches` | Iterating a list with a counter |
 
 ## Topics covered
 
