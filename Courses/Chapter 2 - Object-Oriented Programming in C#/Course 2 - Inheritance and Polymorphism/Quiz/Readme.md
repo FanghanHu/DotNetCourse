@@ -6,9 +6,20 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open the test project and find `// TODO` comments
-2. Fill in the code to create class hierarchies with inheritance
-3. Run `dotnet test` to verify
+1. Open `Shapes.cs` — the base `Shape` class is given; derive `Circle` and `Rectangle` from it following the TODOs
+2. Read `ShapeTests.cs` to understand the exact expected behavior
+3. Run `dotnet test` from this directory to verify your answers
+
+## What the tests check
+
+| Test | What you must implement |
+| --- | --- |
+| `Describe_UsesPolymorphicDispatch` | `override` + virtual dispatch through `List<Shape>` |
+| `Describe_BaseClassReturnsName` | Base behavior preserved for plain `Shape` |
+| `Area_CalculatesPerShape` | Overridden math per derived class |
+| `Name_IsSetByBaseConstructor` | `: base(name)` constructor chaining |
+| `Describe_WorksThroughBaseReference` | Upcasting to the base type |
+| `DerivedClasses_ExposeOwnProperties` | Derived-only members (`Radius`, `Width`, `Height`) |
 
 ## Topics covered
 
