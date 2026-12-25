@@ -6,6 +6,10 @@
   Done: Example console project with fully commented Program.cs (Console.WriteLine, var, string interpolation, dotnet CLI workflow, JS comparisons); Quiz xunit project with 4 tests and stubbed HelloWorld.cs; verified build/run/tests
   Next: n/a — complete
 
+[2026-12-25] Courses/Chapter 1/Course 1 - Hello C# World — Course code implemented
+  Done: Created Example console project (dotnet new console, net10.0) with fully commented Program.cs covering Console.WriteLine, var, string interpolation, and dotnet CLI workflow with JS comparisons; created Quiz xunit project with 4 tests (Greet, Add, FormatSum) and stubbed HelloWorld.cs; verified example builds and runs with expected output; verified quiz builds with stubs and all 4 tests pass with reference implementation (stubs restored before commit); updated Quiz Readme.md with task table and hints
+  Next: Course 2 - Variables and Data Types (scaffold Example + Quiz, implement code), then Course 3, Course 4, Final Project
+
 [2026-12-25] Courses/Chapter 1/Courses 2-4 + Final Project — Chapter 1 implementation complete
   Done: Course 2 (Variables): Example on static typing/var/int-vs-double division/value-vs-reference/null + 6-test Quiz (TypeBasics), PR #2. Course 3 (Control Flow): Example on if/switch expressions/loops/pattern matching + 6-test Quiz (ControlFlow), PR #3. Course 4 (Collections): Example on arrays/List<T>/Dictionary + 6-test Quiz (Collections), PR #4. Final Project: TaskTracker reference solution (Task.cs + Program.cs) with Priority enum, List<Task>, switch menu loop, TryParse/TryGetValue — verified end-to-end with scripted input. All examples build with 0 warnings and run; all quizzes pass against reference implementations (stubs restored before commit).
   Next: Chapter 2 - Object-Oriented Programming (start with Course 1 Classes and Objects)
