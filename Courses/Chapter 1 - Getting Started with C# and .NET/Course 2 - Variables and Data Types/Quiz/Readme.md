@@ -6,9 +6,21 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open the test project and find `// TODO` comments
-2. Fill in the code to declare variables, perform operations, and pass the tests
-3. Run `dotnet test` to verify
+1. Open `TypeBasics.cs` — you will find six stubbed methods marked with `TODO` comments
+2. Read `TypeBasicsTests.cs` to understand exactly what each method must do
+3. Replace each `throw new NotImplementedException();` with working code
+4. Run `dotnet test` from this directory to verify your answers
+
+## What the tests check
+
+| Test | What you must implement |
+| --- | --- |
+| `DivideInts_TruncatesRemainder` | Integer division that truncates (7 / 2 → 3) |
+| `DivideDoubles_KeepsFraction` | Floating-point division (7 / 2 → 3.5) |
+| `IsEven_DetectsEvenNumbers` | Modulo operator to find even numbers |
+| `CopyValue_DoesNotAffectOriginal` | Value types are copied on assignment |
+| `BumpFirst_ModifiesArrayInPlace` | Reference types share data (arrays) |
+| `Describe_UsesStringInterpolation` | Build `"Alice is 30 years old."` with `$"..."` |
 
 ## Topics covered
 
