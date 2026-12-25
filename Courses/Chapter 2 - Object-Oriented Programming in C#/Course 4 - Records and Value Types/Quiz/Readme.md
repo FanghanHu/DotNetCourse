@@ -12,6 +12,10 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## What the tests check
 
+> **Note:** the quiz starts with `Point` as a plain class, so the project
+> will NOT compile until you convert it to a record (TODO #1). The
+> compiler error on the `with` expression is intentional — it's your hint.
+
 | Test | What you must implement |
 | --- | --- |
 | `Point_ValueEquality` | Record value-based equality (`==`, `Equals`) |
