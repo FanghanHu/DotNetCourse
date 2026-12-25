@@ -50,17 +50,40 @@ The Data Processor reads data from multiple sources (simulated), processes it us
 
 ## Starter code
 
-This folder should contain:
+This folder contains a complete reference solution:
 
-- A console project scaffolded with `dotnet new console`
-- A `DataRecord.cs` file with the generic class
-- A `DataProcessingException.cs` file for the custom exception
-- `Program.cs` with the main application logic
+- `DataProcessor/` — a console project scaffolded with `dotnet new console`
+- `DataProcessor/DataRecord.cs` — the generic `DataRecord<T>` class (constrained by `IComparable<T>`) and the custom `DataProcessingException`
+- `DataProcessor/Program.cs` — parallel async loading, per-record validation with try/catch, generic LINQ processing pipelines, and statistics reports
+
+> **Tip:** Try building it yourself from the Requirements section above before
+> comparing with the reference solution. Every file is heavily commented and
+> maps back to a course in this chapter.
 
 ## How to run
 
 ```bash
+cd DataProcessor
 dotnet run
+```
+
+The app loads two simulated data sources in parallel (no network needed),
+skips invalid records with logged reasons, and prints per-source and combined
+statistics reports.
+
+### Sample session
+
+```
+Loading data from 2 sources (in parallel)...
+  Loaded 5 sensor records, 4 order records
+  [skip] Record #2 is invalid: negative value -5
+  ...
+Validated: 6 ok, 3 rejected
+
+=== ALL RECORDS REPORT ===
+  Count: 6
+  Min:   21.5
+  Max:   300.75
 ```
 
 ## Learning objectives
