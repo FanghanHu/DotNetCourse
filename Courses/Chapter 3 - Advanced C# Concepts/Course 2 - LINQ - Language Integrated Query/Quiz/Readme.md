@@ -6,9 +6,20 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open the test project and find `// TODO` comments
-2. Fill in the code to write LINQ queries
-3. Run `dotnet test` to verify
+1. Open `LinqQueries.cs` — six query methods to implement with LINQ method syntax
+2. Read `LinqQueriesTests.cs` to understand the exact expected behavior
+3. Run `dotnet test` from this directory to verify your answers
+
+## What the tests check
+
+| Test | What you must implement |
+| --- | --- |
+| `CheapProducts_FiltersByPrice` | `Where` + `Select` + `ToList` |
+| `ByStock_SortsAscending` | `OrderBy` with a key selector |
+| `TotalValue_SumsInventoryValue` | `Sum` with a selector |
+| `FindByName_ReturnsNullWhenMissing` | `FirstOrDefault` (safe lookup) |
+| `TopExpensiveInCategory_ChainsOperations` | Chaining + `OrderByDescending` + `Take` |
+| `HasLowStock_ChecksExistence` | `Any` |
 
 ## Topics covered
 
