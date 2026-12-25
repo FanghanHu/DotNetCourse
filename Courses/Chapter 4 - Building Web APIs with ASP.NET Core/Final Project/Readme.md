@@ -75,46 +75,55 @@ Choose either **Minimal APIs** or **Controllers** (or both):
 
 ## Starter code
 
-This folder should contain:
+This folder contains a complete reference solution:
 
-- An ASP.NET Core Web API project (`dotnet new webapi`)
-- A `Models/` folder with `Book.cs` and `LibraryContext.cs`
-- A `Controllers/` folder (if using controllers) or `Program.cs` with Minimal API endpoints
-- Migrations (generated with `dotnet ef migrations add InitialCreate`)
+- `LibraryApi/` — an ASP.NET Core Web API project (`dotnet new webapi`)
+- `LibraryApi/Models/Book.cs` — the `Book` entity and `Genre` enum
+- `LibraryApi/Models/LibraryContext.cs` — the `DbContext` with a unique ISBN index and 7 seeded books
+- `LibraryApi/Controllers/BooksController.cs` — full CRUD + search with async EF Core queries
+- `LibraryApi/Middleware/RequestLoggingMiddleware.cs` — request logging middleware
+- `LibraryApi/Program.cs` — DI registration (scoped `LibraryContext`), seed-on-startup, and the middleware pipeline
+
+> **Tip:** Try building it yourself from the Requirements section above before
+> comparing with the reference solution. Every file is heavily commented.
 
 ## How to run
 
 ```bash
-# Install EF Core tools (if not already installed)
-dotnet tool install --global dotnet-ef
-
-# Create the database
-dotnet ef database update
-
-# Run the API
+cd LibraryApi
 dotnet run
 ```
 
-The API will start on `https://localhost:5001` (or similar). Use a tool like curl, Postman, or a browser to test the endpoints.
+The API creates `library.db` (SQLite, next to the executable) with seed
+data on first run — no migrations or external database needed. Use the
+port printed in the console (or pass `--urls http://localhost:5199`).
+
+> **Note on migrations:** this solution uses `EnsureCreated()` for
+> simplicity (like `prisma db push`). For real projects, use migrations:
+> `dotnet tool install --global dotnet-ef`, then
+> `dotnet ef migrations add InitialCreate` and `dotnet ef database update`.
 
 ## Testing the API
 
-Use curl or a REST client to test:
+Use curl or a REST client to test (adjust the port to what the console prints):
 
 ```bash
 # List all books
-curl https://localhost:5001/api/books
+curl http://localhost:5199/api/books
+
+# Filter by genre
+curl "http://localhost:5199/api/books?genre=Fiction"
 
 # Get a specific book
-curl https://localhost:5001/api/books/1
+curl http://localhost:5199/api/books/3
 
 # Add a book
-curl -X POST https://localhost:5001/api/books \
+curl -X POST http://localhost:5199/api/books \
   -H "Content-Type: application/json" \
-  -d '{"title":"New Book","author":"Author Name","isbn":"123-456-789","publishedYear":2024,"genre":0}'
+  -d '{"title":"The Hobbit","author":"J.R.R. Tolkien","isbn":"978-0547928227","publishedYear":1937,"genre":0}'
 
-# Search
-curl "https://localhost:5001/api/books/search?q=Harry"
+# Search (case-sensitive on SQLite's default collation — try "Dune")
+curl "http://localhost:5199/api/books/search?q=Dune"
 ```
 
 ## Learning objectives
