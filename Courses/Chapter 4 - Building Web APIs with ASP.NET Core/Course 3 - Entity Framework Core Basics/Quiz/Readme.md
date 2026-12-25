@@ -6,9 +6,26 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open the test project and find `// TODO` comments
-2. Fill in the code to define models and query data
-3. Run `dotnet test` to verify
+1. Open `ShopContext.cs` — complete the `ShopContext` (DbSet + constructor) and implement five query methods in `ShopQueries`
+2. Read `EfCoreTests.cs` to understand the exact expected behavior
+3. Run `dotnet test` from this directory to verify your answers
+
+> **Note:** the project won't compile until you fix TODO #1 (the context
+> constructor) — the compiler error is intentional and is your first hint.
+
+## What the tests check
+
+The tests run against a real **in-memory SQLite database** (created and
+disposed per test — no server needed):
+
+| Test | What you must implement |
+| --- | --- |
+| `Context_MapsProductTable` | `DbSet<Product>` + options constructor |
+| `CheapProducts_FiltersAndSorts` | LINQ Where → OrderBy → Select |
+| `TotalStock_SumsInventory` | `Sum` aggregate |
+| `Restock_UpdatesAndPersists` | Tracked update + `SaveChanges` |
+| `RemoveProduct_DeletesAndPersists` | Delete + `SaveChanges` |
+| `CountByCategory_GroupsResults` | `GroupBy` → `ToDictionary` |
 
 ## Topics covered
 
