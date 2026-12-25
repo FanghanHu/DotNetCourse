@@ -1,3 +1,7 @@
 [2026-12-25] Courses/ — Course planning phase completed
   Done: Researched official .NET training from Microsoft Learn, designed 4-chapter course structure (16 courses total + 4 final projects), created complete folder hierarchy, wrote all Readme.md files (chapter overviews, course descriptions, example/quiz guides, final project specs)
   Next: Begin Course 1 implementation (create Example and Quiz projects with actual code), then proceed sequentially through all courses
+
+[2026-12-25] Courses/Chapter 1/Course 1 - Hello C# World — Course code implemented
+  Done: Created Example console project (dotnet new console, net10.0) with fully commented Program.cs covering Console.WriteLine, var, string interpolation, and dotnet CLI workflow with JS comparisons; created Quiz xunit project with 4 tests (Greet, Add, FormatSum) and stubbed HelloWorld.cs; verified example builds and runs with expected output; verified quiz builds with stubs and all 4 tests pass with reference implementation (stubs restored before commit); updated Quiz Readme.md with task table and hints
+  Next: Course 2 - Variables and Data Types (scaffold Example + Quiz, implement code), then Course 3, Course 4, Final Project
