@@ -6,9 +6,21 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open the test project and find `// TODO` comments
-2. Fill in the code to implement control flow logic
-3. Run `dotnet test` to verify
+1. Open `ControlFlow.cs` — you will find six stubbed methods marked with `TODO` comments
+2. Read `ControlFlowTests.cs` to understand exactly what each method must do
+3. Replace each `throw new NotImplementedException();` with working code
+4. Run `dotnet test` from this directory to verify your answers
+
+## What the tests check
+
+| Test | What you must implement |
+| --- | --- |
+| `GradeScore_ReturnsCorrectLetter` | `if`/`else if`/`else` chains |
+| `DayType_ClassifiesDays` | Switch expressions with `=>` arms |
+| `SumTo_AddsOneThroughN` | `for` loop with an accumulator |
+| `CountEven_CountsEvensInArray` | `foreach` loop + modulo |
+| `HalveUntilSmall_CountsDivisions` | `while` loop with integer division |
+| `DescribeNumber_UsesPatternMatching` | `is` pattern matching / relational patterns |
 
 ## Topics covered
 
