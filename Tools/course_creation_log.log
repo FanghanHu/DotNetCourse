@@ -1,3 +1,11 @@
 [2026-12-25] Courses/ — Course planning phase completed
   Done: Researched official .NET training from Microsoft Learn, designed 4-chapter course structure (16 courses total + 4 final projects), created complete folder hierarchy, wrote all Readme.md files (chapter overviews, course descriptions, example/quiz guides, final project specs)
   Next: Begin Course 1 implementation (create Example and Quiz projects with actual code), then proceed sequentially through all courses
+
+[2026-12-25] Courses/Chapter 1/Course 1 - Hello C# World — implemented (branch course/chapter1-course1-hello-world, PR #1)
+  Done: Example console project with fully commented Program.cs (Console.WriteLine, var, string interpolation, dotnet CLI workflow, JS comparisons); Quiz xunit project with 4 tests and stubbed HelloWorld.cs; verified build/run/tests
+  Next: n/a — complete
+
+[2026-12-25] Courses/Chapter 1/Courses 2-4 + Final Project — Chapter 1 implementation complete
+  Done: Course 2 (Variables): Example on static typing/var/int-vs-double division/value-vs-reference/null + 6-test Quiz (TypeBasics), PR #2. Course 3 (Control Flow): Example on if/switch expressions/loops/pattern matching + 6-test Quiz (ControlFlow), PR #3. Course 4 (Collections): Example on arrays/List<T>/Dictionary + 6-test Quiz (Collections), PR #4. Final Project: TaskTracker reference solution (Task.cs + Program.cs) with Priority enum, List<Task>, switch menu loop, TryParse/TryGetValue — verified end-to-end with scripted input. All examples build with 0 warnings and run; all quizzes pass against reference implementations (stubs restored before commit).
+  Next: Chapter 2 - Object-Oriented Programming (start with Course 1 Classes and Objects)
