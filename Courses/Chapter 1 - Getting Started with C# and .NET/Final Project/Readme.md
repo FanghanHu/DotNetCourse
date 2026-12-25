@@ -66,16 +66,45 @@ The application runs in a loop, prompting the user for input until they choose t
 
 ## Starter code
 
-This folder should contain:
+This folder contains a complete reference solution:
 
-- A console project scaffolded with `dotnet new console`
-- A `Task.cs` class file (or a record) defining the task data model
-- `Program.cs` with the main application loop
+- `TaskTracker/` — a console project scaffolded with `dotnet new console`
+- `TaskTracker/Task.cs` — the `Task` class and `Priority` enum defining the data model
+- `TaskTracker/Program.cs` — the main application loop with one helper method per menu option
+
+> **Tip:** Try building it yourself from the Requirements section above before
+> comparing with the reference solution. The code is heavily commented, and
+> every concept maps back to a course in this chapter.
 
 ## How to run
 
 ```bash
+cd TaskTracker
 dotnet run
+```
+
+Then follow the menu: add a couple of tasks, list them, mark one complete,
+filter by priority, remove one, and exit.
+
+### Sample session
+
+```
+=== Task Tracker ===
+1. Add task
+2. List tasks
+3. Mark task complete
+4. Remove task
+5. Filter by priority
+6. Exit
+Choice: 1
+Task title: Buy milk
+Priority (High/Medium/Low): High
+Added task #1: Buy milk
+
+=== Task Tracker ===
+...
+Choice: 2
+1. [ ] Buy milk (High)
 ```
 
 ## Learning objectives
