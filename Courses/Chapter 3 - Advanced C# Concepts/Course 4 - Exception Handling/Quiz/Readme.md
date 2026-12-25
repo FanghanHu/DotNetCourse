@@ -6,9 +6,20 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open the test project and find `// TODO` comments
-2. Fill in the code to handle and throw exceptions
-3. Run `dotnet test` to verify
+1. Open `Errors.cs` — you will find six TODOs (a custom exception plus five methods)
+2. Read `ErrorsTests.cs` to understand the exact expected behavior
+3. Run `dotnet test` from this directory to verify your answers
+
+## What the tests check
+
+| Test | What you must implement |
+| --- | --- |
+| `InsufficientFunds_CarriesTypedData` | Custom exception deriving from `Exception` with typed data |
+| `Withdraw_ThrowsWhenInsufficient` | Throwing a custom exception + happy path |
+| `ParseSafely_ReturnsNullForInvalidInput` | try/catch (or `int.TryParse`) |
+| `WithFinally_RunsFinallyEvenOnThrow` | `finally` always runs |
+| `Classify_UsesExceptionFilters` | `when` exception filters |
+| `RethrowSame_PreservesExceptionIdentity` | Bare `throw;` re-throw |
 
 ## Topics covered
 
