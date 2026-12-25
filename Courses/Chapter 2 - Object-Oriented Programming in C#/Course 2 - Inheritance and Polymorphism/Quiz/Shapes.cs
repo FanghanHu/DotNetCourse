@@ -54,8 +54,10 @@ public class Circle : Shape
         _radius = radius;
     }
 
-    // TODO #3: replace this backing field with a proper `Radius` property
-    // (e.g. `public int Radius { get; }`) and update the constructor above.
+    // TODO #3: replace this stub with a proper `public int Radius { get; }`
+    // property and update the constructor above to set it.
+    public int Radius => _radius;
+
     private int _radius;
 
     // TODO #4: override Describe() and Area() here (replace the stubs).
@@ -87,9 +89,12 @@ public class Rectangle : Shape
         _height = height;
     }
 
-    // TODO #7: replace these backing fields with proper `Width` and `Height`
-    // properties (e.g. `public decimal Width { get; }`) and update the
-    // constructor above.
+    // TODO #7: replace these stubs with proper `public decimal Width { get; }`
+    // and `public decimal Height { get; }` properties and update the
+    // constructor above to set them.
+    public decimal Width => _width;
+    public decimal Height => _height;
+
     private decimal _width;
     private decimal _height;
 
