@@ -51,10 +51,12 @@ public class Circle : Shape
     public Circle(string name, int radius) : base(name)
     {
         // TODO #2: store the radius in a Radius property.
-        throw new NotImplementedException();
+        _radius = radius;
     }
 
-    // TODO #3: add the Radius property here.
+    // TODO #3: replace this backing field with a proper `Radius` property
+    // (e.g. `public int Radius { get; }`) and update the constructor above.
+    private int _radius;
 
     // TODO #4: override Describe() and Area() here (replace the stubs).
     public override string Describe()
@@ -81,10 +83,15 @@ public class Rectangle : Shape
     public Rectangle(string name, decimal width, decimal height) : base(name)
     {
         // TODO #6: store width and height in properties.
-        throw new NotImplementedException();
+        _width = width;
+        _height = height;
     }
 
-    // TODO #7: add the Width and Height properties here.
+    // TODO #7: replace these backing fields with proper `Width` and `Height`
+    // properties (e.g. `public decimal Width { get; }`) and update the
+    // constructor above.
+    private decimal _width;
+    private decimal _height;
 
     // TODO #8: override Describe() and Area() here (replace the stubs).
     public override string Describe()
