@@ -23,7 +23,12 @@ namespace Quiz;
 //
 // That gives you: value-based equality (==, Equals), init-only
 // properties, a `with` expression for copies, and a generated ToString.
-// The stub below is a CLASS — replace it with the one-line record.
+//
+// The stub below is a CLASS with the right shape — it compiles, but the
+// equality tests fail. Your first move: delete this whole class and
+// replace it with the one-line record above. (If you leave it as a class,
+// the `with` expression in Test 3 won't even compile — that's the
+// compiler telling you Point needs to be a record.)
 // ----------------------------------------------------------------------------
 public class Point
 {

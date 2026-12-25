@@ -43,9 +43,13 @@ public class GeometryTests
 
     // ----------------------------------------------------------------------------
     // Test 3: Records are immutable (init-only)
-// ----------------------------------------------------------------------------
+    // ----------------------------------------------------------------------------
     // The `with` expression must create a COPY with the change applied,
     // leaving the original untouched.
+    //
+    // NOTE: `with` only works on records (and structs). With the starting
+    // class stub this test will not compile — that's intentional: the
+    // compiler error is your hint that Point must become a record.
     [Fact]
     public void Point_WithCreatesModifiedCopy()
     {
