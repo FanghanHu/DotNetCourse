@@ -6,9 +6,20 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open the test project and find `// TODO` comments
-2. Fill in the code to write async methods
-3. Run `dotnet test` to verify
+1. Open `AsyncTasks.cs` — six async methods to implement
+2. Read `AsyncTasksTests.cs` to understand the exact expected behavior
+3. Run `dotnet test` from this directory to verify your answers
+
+## What the tests check
+
+| Test | What you must implement |
+| --- | --- |
+| `FetchValueAsync_ReturnsAfterDelay` | `Task.Delay` + returning `Task<string>` |
+| `RunAllAsync_RunsInParallel` | Starting tasks first, then `Task.WhenAll` (verified by elapsed time) |
+| `FailAsync_ThrowsAtAwait` | Throwing inside an async method |
+| `ProcessAsync_ChainsAsyncWork` | An async method awaiting another async method |
+| `FastestAsync_FindsFirstCompleted` | `Task.WhenAny` |
+| `CancelAfterAsync_RespectsCancellation` | Passing a `CancellationToken` through to `Task.Delay` |
 
 ## Topics covered
 

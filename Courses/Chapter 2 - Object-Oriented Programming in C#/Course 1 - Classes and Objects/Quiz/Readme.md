@@ -6,9 +6,21 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open the test project and find `// TODO` comments
-2. Fill in the code to define classes and create objects
-3. Run `dotnet test` to verify
+1. Open `BankAccount.cs` — you will find six TODOs describing what to write
+2. Read `BankAccountTests.cs` to understand the exact expected behavior
+3. Fill in the properties and methods (replace the stubs)
+4. Run `dotnet test` from this directory to verify your answers
+
+## What the tests check
+
+| Test | What you must implement |
+| --- | --- |
+| `Constructor_SetsInitialState` | Properties + constructor wiring |
+| `Deposit_IncreasesBalance` | A `void` method mutating state |
+| `Withdraw_DecreasesBalanceAndReturnsTrue` | A method with a `bool` return |
+| `IsOverdrawn_ReflectsBalance` | A computed, expression-bodied property |
+| `Statement_FormatsBalance` | String interpolation with `:F2` formatting |
+| `Owner_SupportsObjectInitializer` | Public setters enabling object initializers |
 
 ## Topics covered
 

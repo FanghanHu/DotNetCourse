@@ -63,16 +63,40 @@ The Inventory System manages a collection of inventory items (products). It supp
 
 ## Starter code
 
-This folder should contain:
+This folder contains a complete reference solution:
 
-- A console project scaffolded with `dotnet new console`
-- Class files for `InventoryItem`, derived classes, and any records
-- `Program.cs` with the main application loop
+- `InventorySystem/` — a console project scaffolded with `dotnet new console`
+- `InventorySystem/InventoryItem.cs` — the abstract base class, `ICalculable` interface, two derived classes (`Electronics`, `PerishableItem`), and the `InventorySummary` record
+- `InventorySystem/Program.cs` — the menu loop with one helper per feature
+
+> **Tip:** Try building it yourself from the Requirements section above before
+> comparing with the reference solution. Every file is heavily commented and
+> maps back to a course in this chapter.
 
 ## How to run
 
 ```bash
+cd InventorySystem
 dotnet run
+```
+
+The app seeds four items (two Electronics, two Perishables) so you can try
+listing, summarizing, and filtering immediately. Then add your own items,
+update quantities, and remove items.
+
+### Sample session
+
+```
+=== Inventory System ===
+1. Add item
+2. List items
+...
+Choice: 2
+[Electronics] Laptop — $999.99 x5 (warranty: 2 years)
+[Perishable] Milk — $3.49 x12 (expires Dec 30, 2026)
+
+Choice: 5
+Summary: 4 items, $6315.25 total value, 2 categories
 ```
 
 ## Learning objectives
