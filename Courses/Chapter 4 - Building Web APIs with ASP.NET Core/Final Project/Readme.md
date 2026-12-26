@@ -1,145 +1,109 @@
-# Chapter 4 Final Project - REST API with EF Core
+# Chapter 4 Final Project - REST API with EF Core (Test Suite)
 
 ## Project overview
 
-Build a complete **REST API** using ASP.NET Core that demonstrates all Chapter 4 concepts:
+This is the **final test** for Chapter 4 — and the last project in the course. The **LibraryApi** folder contains a COMPLETE, WORKING reference implementation of a REST API using ASP.NET Core. Your job is to **read the implementation** and make the integration tests pass.
 
-- Minimal APIs or Controllers
-- Entity Framework Core for data access
-- Dependency injection
-- Middleware
+Unlike the earlier chapters (where you fill in stub methods), this final project is about **reading and understanding real code**. The tests exercise the API end-to-end over real HTTP requests — this is how production ASP.NET Core projects are tested.
 
-## What the application does
+## What the API does
 
-Build a REST API for managing a **Book Library**. The API should support:
+A REST API for managing a **Book Library** with full CRUD + search:
 
-1. **List** all books
-2. **Get** a book by ID
-3. **Add** a new book
+1. **List** all books (with `?genre=` and `?author=` filters)
+2. **Get** a book by ID (404 when missing)
+3. **Add** a new book (validation + duplicate ISBN checks)
 4. **Update** a book
 5. **Delete** a book
-6. **Search** books by title or author
+6. **Search** books by title or author (`?q=...`)
 
-## Requirements
+## How it works
+
+The test project and the API live in the same project (a Web SDK project can also be a test project):
+
+1. **Read the tests** in `LibraryApi/BooksApiTests.cs` — each test sends real HTTP requests to the API and checks the responses
+2. **Run the tests** with `dotnet test` — they should all pass out of the box, because the reference implementation is complete
+3. **Study the implementation** to understand how everything fits together:
+   - `Program.cs` — DI registration and the middleware pipeline
+   - `Controllers/BooksController.cs` — the CRUD + search endpoints
+   - `Models/` — the `Book` entity and `LibraryContext` (EF Core DbContext with seed data)
+   - `Middleware/RequestLoggingMiddleware.cs` — custom request-logging middleware
+
+### Why the tests pass immediately
+
+Because this project's goal is **reading comprehension**, not implementation. If you want a real challenge, try these exercises after the tests pass:
+
+- Add a `PUT /api/books/{id}` validation test for an empty title
+- Add an endpoint that returns the book count by genre
+- Add pagination (`?page=1&pageSize=10`) to `GET /api/books`
+- Write a test that proves the request-logging middleware logs requests
+
+## Requirements (what the reference implementation demonstrates)
 
 ### Data model
 
-- A `Book` entity with:
-  - `Id` (int, primary key)
-  - `Title` (string)
-  - `Author` (string)
-  - `ISBN` (string)
-  - `PublishedYear` (int)
-  - `Genre` (enum: Fiction, NonFiction, Science, History, Biography)
-
-- A `LibraryContext` (DbContext) with a `DbSet<Book>`
+- A `Book` entity with `Id`, `Title`, `Author`, `ISBN`, `PublishedYear`, and a `Genre` enum
+- A `LibraryContext` (DbContext) with a `DbSet<Book>`, a unique ISBN index, and 7 seeded books
 
 ### API endpoints
 
-Choose either **Minimal APIs** or **Controllers** (or both):
+| Endpoint | Behavior |
+|---|---|
+| `GET /api/books` | All books; supports `?genre=` and `?author=` |
+| `GET /api/books/{id}` | Single book; 404 if not found |
+| `POST /api/books` | Creates a book; 400 on validation failure or duplicate ISBN; 201 + Location header |
+| `PUT /api/books/{id}` | Updates a book; 404 if not found |
+| `DELETE /api/books/{id}` | Deletes a book; 204 on success; 404 if not found |
+| `GET /api/books/search?q=` | Searches title and author; 400 without `?q=` |
 
-#### GET /api/books
-- Returns all books
-- Supports query parameters: `?genre=Fiction`, `?author=...`
+### Additional concepts demonstrated
 
-#### GET /api/books/{id}
-- Returns a single book by ID
-- Returns 404 if not found
+1. **Entity Framework Core** with SQLite (file-based, fully offline)
+2. **Dependency injection** — the DbContext is registered as *scoped* (one per request)
+3. **Custom middleware** for request logging
+4. **Seed data** applied on startup via `EnsureCreated()` + `HasData`
+5. **Integration testing** with `WebApplicationFactory` — the real app runs in memory during tests
 
-#### POST /api/books
-- Accepts a JSON body with book data
-- Returns the created book with its ID
-- Returns 400 if validation fails
+## Files
 
-#### PUT /api/books/{id}
-- Updates an existing book
-- Returns the updated book
-- Returns 404 if not found
+- `LibraryApiFinalProject.slnx` — solution file that anchors the test harness's content-root search
+- `LibraryApi/` — the complete reference implementation + `BooksApiTests.cs`
 
-#### DELETE /api/books/{id}
-- Deletes a book
-- Returns 204 on success
-- Returns 404 if not found
+## How to run the tests
 
-#### GET /api/books/search
-- Query parameter: `?q=...` (searches title and author)
-- Returns matching books
+```bash
+cd LibraryApi
+dotnet test
+```
 
-### Additional requirements
+All seven tests should pass against the reference implementation.
 
-1. **Use Entity Framework Core** with SQLite (or InMemory for simplicity)
-2. **Use migrations** to create the database
-3. **Use dependency injection** for the DbContext
-4. **Add custom middleware** for logging requests (optional but encouraged)
-5. **Seed data** on startup (add 5-10 sample books)
-
-## Starter code
-
-This folder contains a complete reference solution:
-
-- `LibraryApi/` — an ASP.NET Core Web API project (`dotnet new webapi`)
-- `LibraryApi/Models/Book.cs` — the `Book` entity and `Genre` enum
-- `LibraryApi/Models/LibraryContext.cs` — the `DbContext` with a unique ISBN index and 7 seeded books
-- `LibraryApi/Controllers/BooksController.cs` — full CRUD + search with async EF Core queries
-- `LibraryApi/Middleware/RequestLoggingMiddleware.cs` — request logging middleware
-- `LibraryApi/Program.cs` — DI registration (scoped `LibraryContext`), seed-on-startup, and the middleware pipeline
-
-> **Tip:** Try building it yourself from the Requirements section above before
-> comparing with the reference solution. Every file is heavily commented.
-
-## How to run
+## How to run the API manually
 
 ```bash
 cd LibraryApi
 dotnet run
 ```
 
-The API creates `library.db` (SQLite, next to the executable) with seed
-data on first run — no migrations or external database needed. Use the
-port printed in the console (or pass `--urls http://localhost:5199`).
+Then use the endpoints above with curl or a REST client (the console prints the port).
 
 > **Note on migrations:** this solution uses `EnsureCreated()` for
 > simplicity (like `prisma db push`). For real projects, use migrations:
 > `dotnet tool install --global dotnet-ef`, then
 > `dotnet ef migrations add InitialCreate` and `dotnet ef database update`.
 
-## Testing the API
-
-Use curl or a REST client to test (adjust the port to what the console prints):
-
-```bash
-# List all books
-curl http://localhost:5199/api/books
-
-# Filter by genre
-curl "http://localhost:5199/api/books?genre=Fiction"
-
-# Get a specific book
-curl http://localhost:5199/api/books/3
-
-# Add a book
-curl -X POST http://localhost:5199/api/books \
-  -H "Content-Type: application/json" \
-  -d '{"title":"The Hobbit","author":"J.R.R. Tolkien","isbn":"978-0547928227","publishedYear":1937,"genre":0}'
-
-# Search (case-sensitive on SQLite's default collation — try "Dune")
-curl "http://localhost:5199/api/books/search?q=Dune"
-```
-
 ## Learning objectives
 
-By completing this project, you will have practiced:
+By completing this project, you will have:
 
-- Building a REST API with ASP.NET Core
-- Using Entity Framework Core for data access
-- Implementing CRUD operations
-- Using dependency injection
-- Writing LINQ queries against a database
-- Structuring a production-ready API
+- Read a production-shaped ASP.NET Core API end to end
+- Seen how DI, EF Core, controllers, and middleware fit together
+- Learned how integration tests exercise a real web app in memory
+- Reviewed correct HTTP semantics (201/204/400/404) in a real controller
 
 ## Congratulations!
 
-You have completed all four chapters of the .NET course collection. You now have a solid foundation in C# and ASP.NET Core and are ready to build real-world applications.
+You have reached the end of the .NET course collection. You now have a solid foundation in C# and ASP.NET Core and are ready to build real-world applications.
 
 ## Next steps
 
