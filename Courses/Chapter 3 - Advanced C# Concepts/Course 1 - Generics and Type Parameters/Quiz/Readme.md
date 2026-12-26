@@ -6,24 +6,23 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open `Generics.cs` — you will find six TODOs describing what to build
-2. Read `GenericsTests.cs` to see exactly how each member is called
-3. **Write the generic signatures yourself**: the TODOs describe the behavior, but you must figure out the type parameters (`<T>`), the constraints (`where T : ...`), and the parameter/return types
-4. Then fill in the method bodies
-5. Run `dotnet test` from this directory to verify your answers
+1. Open `Generics.cs` — it contains **seven TODOs and no code**: each comment describes exactly one member you must create, including its full signature, constraints, parameters, and return type
+2. Read `GenericsTests.cs` to see how each member is called
+3. **Write every declaration yourself** — type parameters (`<T>`), constraints (`where T : ...`), properties, constructors, and method bodies
+4. Run `dotnet test` from this directory to verify your answers
 
-The signatures are the lesson: constraints are what make operations like `CompareTo`, `new T()`, or `+` legal on an unknown type `T`. If your code doesn't compile, the compiler error is telling you which constraint you're missing.
+The test project won't compile at first — the members don't exist yet. That's expected: read the compile errors, create the members one at a time, and re-run the tests after each addition. Constraints are what make operations like `CompareTo`, `new T()`, or `+=` legal on an unknown type `T`, so the compiler errors are your guide.
 
 ## What the tests check
 
-| Test | What you must write |
+| Test | What you must create |
 | --- | --- |
-| `FirstOf_ReturnsFirstArgument` | An unconstrained generic method signature + body |
-| `Largest_FindsBiggestItem` | A signature with `where T : IComparable<T>` + comparison logic |
+| `FirstOf_ReturnsFirstArgument` | An unconstrained generic method |
+| `Largest_FindsBiggestItem` | A method with `where T : IComparable<T>` + comparison logic |
 | `Pair_StoresAndFormatsTwoValues` | A generic class: properties, constructor, `ToString` |
 | `Factory_CreatesNewInstances` | A generic class with `where T : new()` + `new T()` |
-| `Map_ConvertsEveryItem` | Two type parameters + `Func<TIn, TOut>` delegate |
-| `Sum_AddsAllItems` | A numeric constraint (`INumber<T>`) + `T.Zero` accumulation |
+| `Map_ConvertsEveryItem` | A method with two type parameters + `Func<TIn, TOut>` delegate |
+| `Sum_AddsAllItems` | A method with `where T : INumber<T>` + `T.Zero` accumulation |
 
 ## Topics covered
 
