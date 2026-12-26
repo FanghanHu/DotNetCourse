@@ -1,9 +1,18 @@
 // ============================================================================
-// YOUR TASK: implement the generic members below.
+// YOUR TASK: implement the generic members below - SIGNATURES INCLUDED.
 // ============================================================================
-// Read `GenericsTests.cs` for the exact expected behavior. Each TODO tells
-// you what to write; the constraint keywords (`where T : ...`) are the
-// heart of this course.
+// Unlike a fill-in-the-body quiz, most signatures here are BLANKS (shown as
+// ___). Writing the signature IS the lesson: you must declare the type
+// parameter (<T>) AND the constraint (`where T : ...`) yourself. Replace
+// each ___ with real code until the project compiles and the tests pass.
+//
+// `GenericsTests.cs` shows exactly how each member is CALLED - the call
+// sites tell you the argument types and return type, but the type parameter
+// names and constraints are yours to choose.
+//
+// Hint: if you get a COMPILE error (not a test failure) about a missing
+// constraint or type parameter, that's the quiz working - the compiler
+// enforcing generic rules is exactly what this course teaches.
 //
 // When you think you're done, run:
 //
@@ -18,55 +27,62 @@ namespace Quiz;
 
 public static class Generics
 {
-    // TODO #1: Implement FirstOf<T>(T first, T second) — return the first
-    // argument. No constraint needed: any type works.
-    public static T FirstOf<T>(T first, T second)
+    // TODO #1: Declare and implement `FirstOf` - a generic method that takes
+    // two values of the SAME type and returns the FIRST one.
+    //   - It's called like: Generics.FirstOf(1, 2) and Generics.FirstOf("x", "y")
+    //   - No constraint is needed: any type works.
+    public static ___ FirstOf<___>(___ first, ___ second)
     {
         throw new NotImplementedException();
     }
 
-    // TODO #2: Implement Largest<T>(T[] items) — return the largest item.
-    // The constraint `where T : IComparable<T>` (already in place) lets you
-    // call CompareTo; loop and track the largest so far.
-    public static T Largest<T>(T[] items) where T : IComparable<T>
+    // TODO #2: Declare and implement `Largest` - a generic method that takes
+    // an array and returns the largest item.
+    //   - It's called like: Generics.Largest(new[] { 3, 9, 1 })
+    //   - To compare items you'll call CompareTo on them - which only compiles
+    //     if you add the right constraint. Find which interface declares
+    //     CompareTo (the Example project uses it).
+    public static ___ Largest<___>(___[] items) where ___ : ___
     {
         throw new NotImplementedException();
     }
 
-    // TODO #5: Implement Map<TIn, TOut>(TIn[] items, Func<TIn, TOut> converter)
-    // — apply the converter function to every item and return the results
-    // as a TOut[]. (Like JavaScript's array.map; Func<TIn, TOut> is a
-    // delegate — C#'s typed function.)
-    public static TOut[] Map<TIn, TOut>(TIn[] items, Func<TIn, TOut> converter)
+    // TODO #5: Declare and implement `Map` - a generic method with TWO type
+    // parameters that applies a conversion function to every item.
+    //   - It's called like: Generics.Map(numbers, n => $"#{n}")
+    //     where numbers is int[] and the result is string[].
+    //   - The converter is a delegate type: Func<TIn, TOut> means "a function
+    //     taking TIn and returning TOut" (like a typed JS callback).
+    public static ___[] Map<___, ___>(___[] items, Func<___, ___> converter)
     {
         throw new NotImplementedException();
     }
 
-    // TODO #6: Implement Sum<T>(T[] items) — add up all items.
-    // The constraint `where T : System.Numerics.INumber<T>` guarantees
-    // T.Zero and the + operator exist for numeric types (int, double, ...).
-    public static T Sum<T>(T[] items) where T : System.Numerics.INumber<T>
+    // TODO #6: Declare and implement `Sum` - a generic method that adds up
+    // all items in an array.
+    //   - It's called like: Generics.Sum(new[] { 1, 2, 3 }) and Generics.Sum(doubles)
+    //   - To use the + operator and a zero value on an UNKNOWN numeric type,
+    //     T needs a numeric constraint - INumber<T> from System.Numerics is
+    //     one option (the Example project shows the pattern).
+    public static ___ Sum<___>(___[] items) where ___ : ___
     {
         throw new NotImplementedException();
     }
 }
 
 // ----------------------------------------------------------------------------
-// TODO #3: Complete the generic class Pair<T>:
-//   - the First and Second properties are stubbed — keep them, but make
-//     the constructor actually assign the parameters to them
-//   - override ToString() to return "{First}/{Second}"
+// TODO #3: Declare AND complete the generic class `Pair<T>` from scratch:
+//   - Declare the class with a type parameter (it's used like Pair<int>)
+//   - Add read-only properties First and Second of type T
+//   - Add a constructor Pair(T first, T second) that assigns them
+//   - Override ToString() to return "{First}/{Second}" (e.g. "1/2")
+//   No constraint is needed here.
 // ----------------------------------------------------------------------------
-public class Pair<T>
+public class ___<___>
 {
-    public T First { get; }
-    public T Second { get; }
+    // TODO: declare the First and Second properties here.
 
-    public Pair(T first, T second)
-    {
-        // TODO: assign the parameters to the properties.
-        throw new NotImplementedException();
-    }
+    // TODO: declare the constructor here.
 
     public override string ToString()
     {
@@ -75,14 +91,15 @@ public class Pair<T>
 }
 
 // ----------------------------------------------------------------------------
-// TODO #4: Complete the static class Factory<T>:
-//   - Create() must return `new T()` — the `where T : new()` constraint
-//     (already in place) is what makes `new T()` legal.
+// TODO #4: Declare AND complete the generic class `Factory<T>` from scratch:
+//   - Declare the STATIC class with a type parameter (it's used like
+//     Factory<StringBuilder>)
+//   - It needs a constraint that makes `new T()` legal inside Create() -
+//     find the constraint that guarantees a parameterless constructor
+//   - Create() must return a new instance of T
 // ----------------------------------------------------------------------------
-public static class Factory<T> where T : new()
+public static class ___<___> where ___ : ___
 {
-    public static T Create()
-    {
-        throw new NotImplementedException();
-    }
+    // TODO: declare and implement Create() here - it must return a new
+    // instance of T (a static method, since the class is static).
 }
