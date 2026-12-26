@@ -1,123 +1,71 @@
-# Chapter 1 Final Project - Console Task Tracker
+# Chapter 1 Final Project - Task Manager Quiz
 
 ## Project overview
 
-Build a console-based **Task Tracker** application that combines all the concepts from Chapter 1:
+This is the **final test** for Chapter 1. It combines everything you've learned:
 
-- Variables and data types
-- Control flow (conditionals and loops)
-- Collections (lists and dictionaries)
-- String formatting and console I/O
+- Variables and data types (Course 2)
+- Control flow: conditionals and loops (Course 3)
+- Collections: `List<T>` and enums (Course 4)
+- String formatting (Course 1)
 
-## What the application does
+Instead of building a console app from scratch, you'll fill in the missing code for a **Task Manager** — a set of methods that manage a list of tasks. Your job is to make the tests pass.
 
-The Task Tracker lets a user:
+## How it works
 
-1. **Add** a new task (with a title and priority)
-2. **List** all tasks
-3. **Mark** a task as complete
-4. **Remove** a task
-5. **Filter** tasks by priority (high, medium, low)
-6. **Exit** the application
+This project uses a **test-driven** approach:
 
-The application runs in a loop, prompting the user for input until they choose to exit.
+1. **Read the tests** in `TaskManagerTests.cs` to understand what each method should do
+2. **Fill in the stubs** in `TaskManager.cs` — each method currently throws `NotImplementedException`
+3. **Run the tests** with `dotnet test` to check your work
+4. **Repeat** until all tests pass
+
+The data model (`Task` class and `Priority` enum) is already defined in `Task.cs` — read it first so you know what properties are available.
 
 ## Requirements
 
-### Data model
+### Data model (already provided)
 
-- Each task has:
-  - A unique ID (integer, auto-incremented)
-  - A title (string)
-  - A priority (use an enum: `High`, `Medium`, `Low`)
-  - A completion status (boolean)
+Each task has:
+- A unique ID (integer, auto-incremented)
+- A title (string)
+- A priority (enum: `High`, `Medium`, `Low`)
+- A completion status (boolean)
 
-### Features
+### Methods to implement
 
-1. **Add Task**
-   - Prompt for title and priority
-   - Add to a `List<Task>`
-   - Confirm the task was added
+1. **AddTask** — Create a new task with the next available ID, add it to the list, and return it
+2. **FindTask** — Find a task by ID, or return `null` if not found
+3. **MarkComplete** — Set a task's `IsComplete` to `true` by ID; return `true` if found
+4. **RemoveTask** — Remove a task by ID; return `true` if found
+5. **FilterByPriority** — Return a new list with only tasks matching a priority
+6. **FormatTask** — Return a formatted string like `"1. [ ] Buy milk (High)"`
 
-2. **List Tasks**
-   - Display all tasks with their ID, title, priority, and status
-   - Use string interpolation for formatting
-   - Mark completed tasks with `[X]` and incomplete with `[ ]`
+## Files
 
-3. **Mark Complete**
-   - Prompt for task ID
-   - Find the task in the list
-   - Set its completion status to `true`
-   - Confirm the update
+- `TaskTracker/Task.cs` — the data model (read this first!)
+- `TaskTracker/TaskManager.cs` — **your task**: fill in the stub methods
+- `TaskTracker/TaskManagerTests.cs` — the tests that verify your work (don't modify!)
 
-4. **Remove Task**
-   - Prompt for task ID
-   - Remove the task from the list
-   - Confirm the removal
-
-5. **Filter by Priority**
-   - Prompt for priority level
-   - Display only tasks with that priority
-
-6. **Main Menu Loop**
-   - Display a menu with options 1-6
-   - Use `switch` to handle user input
-   - Loop until the user chooses to exit
-
-## Starter code
-
-This folder contains a complete reference solution:
-
-- `TaskTracker/` — a console project scaffolded with `dotnet new console`
-- `TaskTracker/Task.cs` — the `Task` class and `Priority` enum defining the data model
-- `TaskTracker/Program.cs` — the main application loop with one helper method per menu option
-
-> **Tip:** Try building it yourself from the Requirements section above before
-> comparing with the reference solution. The code is heavily commented, and
-> every concept maps back to a course in this chapter.
-
-## How to run
+## How to run the tests
 
 ```bash
 cd TaskTracker
-dotnet run
+dotnet test
 ```
 
-Then follow the menu: add a couple of tasks, list them, mark one complete,
-filter by priority, remove one, and exit.
-
-### Sample session
-
-```
-=== Task Tracker ===
-1. Add task
-2. List tasks
-3. Mark task complete
-4. Remove task
-5. Filter by priority
-6. Exit
-Choice: 1
-Task title: Buy milk
-Priority (High/Medium/Low): High
-Added task #1: Buy milk
-
-=== Task Tracker ===
-...
-Choice: 2
-1. [ ] Buy milk (High)
-```
+All six tests must pass. The tests will fail with `NotImplementedException` until you fill in the stubs.
 
 ## Learning objectives
 
 By completing this project, you will have practiced:
 
-- Declaring and using variables of different types
 - Creating and manipulating `List<T>`
-- Using `switch` statements for menu handling
-- Looping with `while` or `do-while`
-- Reading user input with `Console.ReadLine()`
-- String interpolation for formatted output
-- Basic program structure and organization
+- Using `enum` values
+- Writing methods that return values and modify parameters
+- Using `List<T>.Find()` and LINQ for searching
+- String interpolation and ternary operators
+- Reading and understanding unit tests
 
 ## Next steps
 
