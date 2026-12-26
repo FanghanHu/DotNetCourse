@@ -1,112 +1,68 @@
-# Chapter 2 Final Project - Inventory System
+# Chapter 2 Final Project - Inventory System Quiz
 
 ## Project overview
 
-Build a console-based **Inventory System** that demonstrates object-oriented programming in C#:
+This is the **final test** for Chapter 2. It combines everything you've learned:
 
-- Classes and objects
-- Inheritance and polymorphism
-- Interfaces and abstract classes
-- Records and value types
+- Classes and objects (Course 1)
+- Inheritance and polymorphism (Course 2)
+- Interfaces and abstract classes (Course 3)
+- Records and value types (Course 4)
 
-## What the application does
+Instead of building a console app from scratch, you'll fill in the missing code for an **Inventory System** — a set of methods that manage a collection of inventory items using inheritance, interfaces, and records. Your job is to make the tests pass.
 
-The Inventory System manages a collection of inventory items (products). It supports:
+## How it works
 
-1. **Add** a new item (with name, price, quantity)
-2. **List** all items with their details
-3. **Update** an item's quantity
-4. **Remove** an item
-5. **Calculate** total inventory value
-6. **Filter** items by category (using inheritance)
+This project uses a **test-driven** approach:
+
+1. **Read the tests** in `InventoryManagerTests.cs` to understand what each method should do
+2. **Fill in the stubs** in `InventoryManager.cs` — each method currently throws `NotImplementedException`
+3. **Run the tests** with `dotnet test` to check your work
+4. **Repeat** until all tests pass
+
+The data model (abstract `InventoryItem` class, `Electronics` and `PerishableItem` derived classes, the `ICalculable` interface, and the `InventorySummary` record) is already defined in `InventoryItem.cs` — read it first so you know what's available.
 
 ## Requirements
 
-### Data model
+### Data model (already provided)
 
-- An abstract base class `InventoryItem` with:
-  - Name (string)
-  - Price (decimal)
-  - Quantity (int)
-  - A `GetDescription()` abstract method
+- An abstract base class `InventoryItem` with `Name`, `Price`, `Quantity`, and an abstract `GetDescription()` method
+- Two derived classes: `Electronics` (with `Warranty`) and `PerishableItem` (with `ExpirationDate`, overriding `CalculateValue()` to return 0 when expired)
+- An `ICalculable` interface with `CalculateValue()`
+- An `InventorySummary` record (`TotalItems`, `TotalValue`, `CategoryCount`)
 
-- At least two derived classes (e.g., `PerishableItem`, `Electronics`) that:
-  - Override `GetDescription()` to add category-specific info
-  - May have additional properties (e.g., `ExpirationDate` for perishables)
+### Methods to implement
 
-- A `record` type for `InventorySummary` (total items, total value, categories)
+1. **FindItem** — find an item by name (case-insensitive), or return `null`
+2. **UpdateQuantity** — set an item's quantity by name; return `true` if found
+3. **RemoveItem** — remove an item by name; return `true` if found
+4. **CalculateTotalValue** — sum each item's `CalculateValue()` (polymorphism!)
+5. **FilterByType\<T\>** — return a new list containing only items of type `T`
+6. **Summarize** — build an `InventorySummary` record with counts, total value, and distinct category count
 
-- An `ICalculable` interface with a `CalculateValue()` method
+## Files
 
-### Features
+- `InventorySystem/InventoryItem.cs` — the data model (read this first!)
+- `InventorySystem/InventoryManager.cs` — **your task**: fill in the stub methods
+- `InventorySystem/InventoryManagerTests.cs` — the tests that verify your work (don't modify!)
 
-1. **Add Item**
-   - Prompt for item details
-   - Add to a `List<InventoryItem>`
-
-2. **List Items**
-   - Display all items using polymorphism (call `GetDescription()` on each)
-
-3. **Update Quantity**
-   - Prompt for item name and new quantity
-   - Find and update the item
-
-4. **Remove Item**
-   - Prompt for item name
-   - Remove from the list
-
-5. **Calculate Total Value**
-   - Use LINQ to sum `Price * Quantity` for all items
-
-6. **Filter by Category**
-   - Use pattern matching or type checking to filter by derived class
-
-## Starter code
-
-This folder contains a complete reference solution:
-
-- `InventorySystem/` — a console project scaffolded with `dotnet new console`
-- `InventorySystem/InventoryItem.cs` — the abstract base class, `ICalculable` interface, two derived classes (`Electronics`, `PerishableItem`), and the `InventorySummary` record
-- `InventorySystem/Program.cs` — the menu loop with one helper per feature
-
-> **Tip:** Try building it yourself from the Requirements section above before
-> comparing with the reference solution. Every file is heavily commented and
-> maps back to a course in this chapter.
-
-## How to run
+## How to run the tests
 
 ```bash
 cd InventorySystem
-dotnet run
+dotnet test
 ```
 
-The app seeds four items (two Electronics, two Perishables) so you can try
-listing, summarizing, and filtering immediately. Then add your own items,
-update quantities, and remove items.
-
-### Sample session
-
-```
-=== Inventory System ===
-1. Add item
-2. List items
-...
-Choice: 2
-[Electronics] Laptop — $999.99 x5 (warranty: 2 years)
-[Perishable] Milk — $3.49 x12 (expires Dec 30, 2026)
-
-Choice: 5
-Summary: 4 items, $6315.25 total value, 2 categories
-```
+All six tests must pass. The tests will fail with `NotImplementedException` until you fill in the stubs.
 
 ## Learning objectives
 
 By completing this project, you will have practiced:
 
-- Creating class hierarchies with inheritance
-- Using abstract classes and interfaces
-- Polymorphism (calling methods on base type references)
-- Records for immutable data
+- Using class hierarchies with inheritance
+- Polymorphism (calling overridden methods on base type references)
+- Generics with type constraints and type patterns
+- Records for immutable summary data
 - LINQ for querying collections
 
 ## Next steps
