@@ -1,18 +1,23 @@
 // ============================================================================
-// YOUR TASK: implement the generic members below - SIGNATURES INCLUDED.
+// YOUR TASK: implement the generic members below.
 // ============================================================================
-// Unlike a fill-in-the-body quiz, most signatures here are BLANKS (shown as
-// ___). Writing the signature IS the lesson: you must declare the type
-// parameter (<T>) AND the constraint (`where T : ...`) yourself. Replace
-// each ___ with real code until the project compiles and the tests pass.
+// This quiz is about the SIGNATURES, not just the bodies. For each member,
+// the TODO describes what it must do — but you must figure out the generic
+// parts yourself:
 //
-// `GenericsTests.cs` shows exactly how each member is CALLED - the call
-// sites tell you the argument types and return type, but the type parameter
-// names and constraints are yours to choose.
+//   - Which type parameters to declare (e.g. <T>, or two like <TIn, TOut>)
+//   - What constraints to add (`where T : ...`) to make the required
+//     operations legal (comparing items, creating instances, doing math)
+//   - The parameter and return types
 //
-// Hint: if you get a COMPILE error (not a test failure) about a missing
-// constraint or type parameter, that's the quiz working - the compiler
-// enforcing generic rules is exactly what this course teaches.
+// Read `GenericsTests.cs` first: every call site shows exactly how the
+// member is used, which tells you what arguments it needs and what it must
+// return. The Example project shows the syntax for each concept.
+//
+// Hint: while you work, the TEST PROJECT may not compile because members
+// like `Pair`'s constructor and `Factory`'s Create() don't exist yet — that
+// is part of the exercise: read the compile errors and build up the API the
+// tests expect, one piece at a time.
 //
 // When you think you're done, run:
 //
@@ -27,62 +32,58 @@ namespace Quiz;
 
 public static class Generics
 {
-    // TODO #1: Declare and implement `FirstOf` - a generic method that takes
-    // two values of the SAME type and returns the FIRST one.
-    //   - It's called like: Generics.FirstOf(1, 2) and Generics.FirstOf("x", "y")
-    //   - No constraint is needed: any type works.
-    public static ___ FirstOf<___>(___ first, ___ second)
+    // TODO #1: Write a generic method `FirstOf` that takes two values of the
+    // same type and returns the first one. No constraint is needed — any
+    // type works. See how it's called in FirstOf_ReturnsFirstArgument.
+    public static T FirstOf<T>(T first, T second)
     {
         throw new NotImplementedException();
     }
 
-    // TODO #2: Declare and implement `Largest` - a generic method that takes
-    // an array and returns the largest item.
-    //   - It's called like: Generics.Largest(new[] { 3, 9, 1 })
-    //   - To compare items you'll call CompareTo on them - which only compiles
-    //     if you add the right constraint. Find which interface declares
-    //     CompareTo (the Example project uses it).
-    public static ___ Largest<___>(___[] items) where ___ : ___
+    // TODO #2: Write a generic method `Largest` that takes an array of T and
+    // returns the largest item. You'll need to call CompareTo on the items —
+    // which only compiles with the right constraint (the interface that
+    // declares CompareTo is used in the Example project). Loop through the
+    // array and track the largest so far. See Largest_FindsBiggestItem.
+    public static T Largest<T>(T[] items) where T : IComparable<T>
     {
         throw new NotImplementedException();
     }
 
-    // TODO #5: Declare and implement `Map` - a generic method with TWO type
-    // parameters that applies a conversion function to every item.
-    //   - It's called like: Generics.Map(numbers, n => $"#{n}")
-    //     where numbers is int[] and the result is string[].
-    //   - The converter is a delegate type: Func<TIn, TOut> means "a function
-    //     taking TIn and returning TOut" (like a typed JS callback).
-    public static ___[] Map<___, ___>(___[] items, Func<___, ___> converter)
+    // TODO #5: Write a generic method `Map` that takes an array of TIn and a
+    // converter function, and returns a new array of TOut with the converter
+    // applied to every item (like JavaScript's array.map). It needs TWO type
+    // parameters and a Func<TIn, TOut> delegate parameter. See
+    // Map_ConvertsEveryItem for the call site.
+    public static TOut[] Map<TIn, TOut>(TIn[] items, Func<TIn, TOut> converter)
     {
         throw new NotImplementedException();
     }
 
-    // TODO #6: Declare and implement `Sum` - a generic method that adds up
-    // all items in an array.
-    //   - It's called like: Generics.Sum(new[] { 1, 2, 3 }) and Generics.Sum(doubles)
-    //   - To use the + operator and a zero value on an UNKNOWN numeric type,
-    //     T needs a numeric constraint - INumber<T> from System.Numerics is
-    //     one option (the Example project shows the pattern).
-    public static ___ Sum<___>(___[] items) where ___ : ___
+    // TODO #6: Write a generic method `Sum` that adds up every item in an
+    // array of T. Since T is an unknown numeric type, you need a constraint
+    // that guarantees a zero value and a + operator — INumber<T> from the
+    // System.Numerics namespace provides both (the Example project shows the
+    // pattern). See Sum_AddsAllItems.
+    public static T Sum<T>(T[] items) where T : System.Numerics.INumber<T>
     {
         throw new NotImplementedException();
     }
 }
 
 // ----------------------------------------------------------------------------
-// TODO #3: Declare AND complete the generic class `Pair<T>` from scratch:
-//   - Declare the class with a type parameter (it's used like Pair<int>)
-//   - Add read-only properties First and Second of type T
-//   - Add a constructor Pair(T first, T second) that assigns them
-//   - Override ToString() to return "{First}/{Second}" (e.g. "1/2")
-//   No constraint is needed here.
+// TODO #3: Write a generic class `Pair<T>` that holds two values:
+//   - read-only properties First and Second (both of type T)
+//   - a constructor Pair(T first, T second) that assigns them
+//   - an overridden ToString() returning "{First}/{Second}" (e.g. "1/2")
+//   No constraint is needed. See Pair_StoresAndFormatsTwoValues.
 // ----------------------------------------------------------------------------
-public class ___<___>
+public class Pair<T>
 {
-    // TODO: declare the First and Second properties here.
+    // TODO: declare the First and Second properties here (read-only, type T).
 
-    // TODO: declare the constructor here.
+    // TODO: declare the constructor Pair(T first, T second) here and assign
+    // the parameters to the properties.
 
     public override string ToString()
     {
@@ -91,15 +92,14 @@ public class ___<___>
 }
 
 // ----------------------------------------------------------------------------
-// TODO #4: Declare AND complete the generic class `Factory<T>` from scratch:
-//   - Declare the STATIC class with a type parameter (it's used like
-//     Factory<StringBuilder>)
-//   - It needs a constraint that makes `new T()` legal inside Create() -
-//     find the constraint that guarantees a parameterless constructor
-//   - Create() must return a new instance of T
+// TODO #4: Write a STATIC generic class `Factory<T>` with one method:
+//   - `Create()`, which returns a brand-new instance of T via `new T()`
+//   - `new T()` only compiles if T has the constraint guaranteeing a
+//     parameterless constructor — find which constraint that is (the tests
+//     call it as Factory<StringBuilder>.Create()).
 // ----------------------------------------------------------------------------
-public static class ___<___> where ___ : ___
+public static class Factory<T> where T : new()
 {
-    // TODO: declare and implement Create() here - it must return a new
-    // instance of T (a static method, since the class is static).
+    // TODO: declare and implement Create() here — it must return a new
+    // instance of T via `new T()`.
 }
