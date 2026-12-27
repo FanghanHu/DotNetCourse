@@ -6,9 +6,9 @@ This folder contains an xUnit test project. Each test verifies your understandin
 
 ## Your task
 
-1. Open `Generics.cs` — it contains **seven TODOs and no code**: each comment describes exactly one member you must create, including its full signature, constraints, parameters, and return type
+1. Open `Generics.cs` — it contains **seven TODOs and no code**: each comment describes one member you must create (name, behavior, call sites, and concept hints)
 2. Read `GenericsTests.cs` to see how each member is called
-3. **Write every declaration yourself** — type parameters (`<T>`), constraints (`where T : ...`), properties, constructors, and method bodies
+3. **Write every declaration yourself** — figure out the type parameters (`<T>`), constraints (`where T : ...`), and parameter/return types from the descriptions, the test call sites, and the Example project
 4. Run `dotnet test` from this directory to verify your answers
 
 The test project won't compile at first — the members don't exist yet. That's expected: read the compile errors, create the members one at a time, and re-run the tests after each addition. Constraints are what make operations like `CompareTo`, `new T()`, or `+=` legal on an unknown type `T`, so the compiler errors are your guide.
@@ -18,11 +18,11 @@ The test project won't compile at first — the members don't exist yet. That's 
 | Test | What you must create |
 | --- | --- |
 | `FirstOf_ReturnsFirstArgument` | An unconstrained generic method |
-| `Largest_FindsBiggestItem` | A method with `where T : IComparable<T>` + comparison logic |
+| `Largest_FindsBiggestItem` | A generic method with a comparison constraint + comparison logic |
 | `Pair_StoresAndFormatsTwoValues` | A generic class: properties, constructor, `ToString` |
-| `Factory_CreatesNewInstances` | A generic class with `where T : new()` + `new T()` |
-| `Map_ConvertsEveryItem` | A method with two type parameters + `Func<TIn, TOut>` delegate |
-| `Sum_AddsAllItems` | A method with `where T : INumber<T>` + `T.Zero` accumulation |
+| `Factory_CreatesNewInstances` | A generic class with a constructor constraint + instantiation |
+| `Map_ConvertsEveryItem` | A method with two type parameters + a delegate parameter |
+| `Sum_AddsAllItems` | A generic method with a numeric constraint + accumulation |
 
 ## Topics covered
 
