@@ -1,9 +1,25 @@
 // ============================================================================
-// YOUR TASK: implement the generic members below.
+// YOUR TASK: create the generic members below from scratch.
 // ============================================================================
-// Read `GenericsTests.cs` for the exact expected behavior. Each TODO tells
-// you what to write; the constraint keywords (`where T : ...`) are the
-// heart of this course.
+// This file contains NO code — only TODO comments. Each comment describes one
+// member you must create: its name, what it does, how the tests call it, and
+// hints about the concepts involved. The exact syntax (type parameters,
+// constraints, parameter and return types) is for you to figure out — that
+// IS the lesson of this course.
+//
+// Resources while you work:
+//   - `GenericsTests.cs` shows every call site, which tells you the member
+//     names, arguments, and expected results.
+//   - The Example project (`../Example/Program.cs`) demonstrates the syntax
+//     for each concept: generic methods, constraints, delegates, and
+//     generic classes.
+//
+// While you work, the TEST PROJECT may not compile because the members
+// described below don't exist yet — that is part of the exercise. Read the
+// compile errors, create the missing members one at a time, and re-run
+// `dotnet test` after each addition. If an operation inside a method won't
+// compile, the compiler error usually tells you which constraint T is
+// missing.
 //
 // When you think you're done, run:
 //
@@ -16,73 +32,72 @@ using System.Text;
 
 namespace Quiz;
 
-public static class Generics
-{
-    // TODO #1: Implement FirstOf<T>(T first, T second) — return the first
-    // argument. No constraint needed: any type works.
-    public static T FirstOf<T>(T first, T second)
-    {
-        throw new NotImplementedException();
-    }
-
-    // TODO #2: Implement Largest<T>(T[] items) — return the largest item.
-    // The constraint `where T : IComparable<T>` (already in place) lets you
-    // call CompareTo; loop and track the largest so far.
-    public static T Largest<T>(T[] items) where T : IComparable<T>
-    {
-        throw new NotImplementedException();
-    }
-
-    // TODO #5: Implement Map<TIn, TOut>(TIn[] items, Func<TIn, TOut> converter)
-    // — apply the converter function to every item and return the results
-    // as a TOut[]. (Like JavaScript's array.map; Func<TIn, TOut> is a
-    // delegate — C#'s typed function.)
-    public static TOut[] Map<TIn, TOut>(TIn[] items, Func<TIn, TOut> converter)
-    {
-        throw new NotImplementedException();
-    }
-
-    // TODO #6: Implement Sum<T>(T[] items) — add up all items.
-    // The constraint `where T : System.Numerics.INumber<T>` guarantees
-    // T.Zero and the + operator exist for numeric types (int, double, ...).
-    public static T Sum<T>(T[] items) where T : System.Numerics.INumber<T>
-    {
-        throw new NotImplementedException();
-    }
-}
+// ----------------------------------------------------------------------------
+// TODO #1: Create a public static class named `Generics` to hold the four
+// generic methods described below (FirstOf, Largest, Map, Sum).
+// ----------------------------------------------------------------------------
 
 // ----------------------------------------------------------------------------
-// TODO #3: Complete the generic class Pair<T>:
-//   - the First and Second properties are stubbed — keep them, but make
-//     the constructor actually assign the parameters to them
-//   - override ToString() to return "{First}/{Second}"
+// TODO #2: Inside `Generics`, create a method named `FirstOf` that takes two
+// values of the same type and returns the first one. No constraint is
+// needed — any type works, from int to string.
+//   - Tests call it as: Generics.FirstOf(1, 2) → 1
+//                      Generics.FirstOf("x", "y") → "x"
 // ----------------------------------------------------------------------------
-public class Pair<T>
-{
-    public T First { get; }
-    public T Second { get; }
-
-    public Pair(T first, T second)
-    {
-        // TODO: assign the parameters to the properties.
-        throw new NotImplementedException();
-    }
-
-    public override string ToString()
-    {
-        throw new NotImplementedException();
-    }
-}
 
 // ----------------------------------------------------------------------------
-// TODO #4: Complete the static class Factory<T>:
-//   - Create() must return `new T()` — the `where T : new()` constraint
-//     (already in place) is what makes `new T()` legal.
+// TODO #3: Inside `Generics`, create a method named `Largest` that takes an
+// array and returns its largest item.
+//   - You'll compare items with CompareTo, which only compiles on an unknown
+//     type T if you add the constraint for the interface that DECLARES
+//     CompareTo (the Example project uses that interface on a generic).
+//   - Tests call it as: Generics.Largest(new[] { 3, 9, 1 }) → 9
+//                      Generics.Largest(words) → "zucchini"
+//   - Body: loop through the array, track the largest so far, return it.
 // ----------------------------------------------------------------------------
-public static class Factory<T> where T : new()
-{
-    public static T Create()
-    {
-        throw new NotImplementedException();
-    }
-}
+
+// ----------------------------------------------------------------------------
+// TODO #4: Inside `Generics`, create a method named `Map` that works like
+// JavaScript's array.map: it takes an array plus a "converter" and returns a
+// new array with the converter applied to every item.
+//   - The input and output element types are DIFFERENT, so this method needs
+//     TWO type parameters.
+//   - The converter parameter is a delegate type from the System namespace —
+//     it represents "a function taking one type and returning another" (like
+//     a typed JS callback). The Example project shows the spelling.
+//   - Tests call it as: Generics.Map(numbers, n => $"#{n}") where numbers is
+//     int[] and the result is string[] {"#1", "#2", "#3"}.
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// TODO #5: Inside `Generics`, create a method named `Sum` that adds up every
+// item in an array of numbers.
+//   - T is an UNKNOWN numeric type here, so you need a constraint that
+//     guarantees both a zero value and support for the += operator. The
+//     System.Numerics namespace has an interface that provides exactly these
+//     (INumber<T>) — see the Example project for usage.
+//   - Tests call it as: Generics.Sum(new[] { 1, 2, 3 }) → 6
+//                      Generics.Sum(doubles) → 4.0
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// TODO #6: Create a public generic class named `Pair` that holds two values
+// of the same type (no constraint needed):
+//   - Read-only properties `First` and `Second`.
+//   - A constructor taking both values and assigning them to the properties.
+//   - An overridden `ToString()` returning the two values joined by "/" —
+//     e.g. a pair of (1, 2) formats as "1/2".
+//   - Tests use it as: new Pair<int>(1, 2), then read .First, .Second, and
+//     call .ToString().
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// TODO #7: Create a public STATIC generic class named `Factory` with one
+// method:
+//   - `Create()`, which returns a brand-new instance of the type parameter.
+//   - `new T()` only compiles when T has the constraint guaranteeing a
+//     parameterless constructor — that's the one you need here (it's a
+//     well-known constraint shape; the Example project uses it).
+//   - Tests use it as: Factory<StringBuilder>.Create(), then check the
+//     result is a fresh, empty StringBuilder.
+// ----------------------------------------------------------------------------
